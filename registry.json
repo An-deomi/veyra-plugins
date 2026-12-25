@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "repo": "An-deomi/veyra-plugins",
+  "plugins": [
+    {
+      "id": "pixel-focus",
+      "kind": "desktop",
+      "name": "Pixel Focus",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Procedural pixel-art desk lamp and Pomodoro focus timer with stepped warm light cone, presets, and completion chime.",
+      "icon": "pixel-timer",
+      "path": "desktop/pixel-focus",
+      "files": [
+        "DesktopWidget.qml",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "pixel-visualizer",
+      "kind": "desktop",
+      "name": "Pixel Visualizer",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Neo-Cartoon segmented pixel LED audio visualizer with falling peak-hold caps, mirror and oscilloscope modes, and card/float frames.",
+      "icon": "pixel-bar",
+      "path": "desktop/pixel-visualizer",
+      "files": [
+        "DesktopWidget.qml",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "pixel-weather",
+      "kind": "desktop",
+      "name": "Pixel Weather",
+      "version": "1.0.0",
+      "author": "ravenZ3 (Veyra v2 QML port)",
+      "description": "Procedural pixel-art weather scenes (coast & castle) synced to live Open-Meteo hourly forecasts with interactive day scrubber. Ported from ravenZ3/pixel-weather (MIT).",
+      "icon": "pixel-partly-cloudy",
+      "path": "desktop/pixel-weather",
+      "files": [
+        "DesktopWidget.qml",
+        "LICENSE",
+        "PixelWeatherEngine.js",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "quest-notes",
+      "kind": "desktop",
+      "name": "Quest Notes",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Retro RPG Active Quests log synced live with Veyra todo.json, featuring clickable pixel checkboxes and an XP completion bar.",
+      "icon": "pixel-checkbox",
+      "path": "desktop/quest-notes",
+      "files": [
+        "DesktopWidget.qml",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "vinyl-player",
+      "kind": "desktop",
+      "name": "Vinyl Player",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Neo-Cartoon pixel art turntable synced to live MPRIS media playback.",
+      "icon": "pixel-music",
+      "path": "desktop/vinyl-player",
+      "files": [
+        "DesktopWidget.qml",
+        "manifest.json"
+      ]
+    }
+  ]
+}
