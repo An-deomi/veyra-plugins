@@ -28,6 +28,21 @@
       ]
     },
     {
+      "id": "pixel-clock",
+      "kind": "desktop",
+      "name": "Pixel Flip-Clock",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Retro Neo-Cartoon split-flap pixel desk clock with 12H/24H toggle, optional seconds, date strip, and Eco-aware timer scheduling.",
+      "icon": "pixel-timer",
+      "path": "desktop/pixel-clock",
+      "files": [
+        "DesktopWidget.qml",
+        "LICENSE",
+        "manifest.json"
+      ]
+    },
+    {
       "id": "pixel-focus",
       "kind": "desktop",
       "name": "Pixel Focus",
@@ -38,6 +53,21 @@
       "path": "desktop/pixel-focus",
       "files": [
         "DesktopWidget.qml",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "pixel-sysmon",
+      "kind": "desktop",
+      "name": "Pixel Cyber-Deck",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Neo-Cartoon pixel LED system monitor showing CPU, RAM, temperature, battery, sparkline history, and live network throughput with zero extra daemons.",
+      "icon": "pixel-cpu",
+      "path": "desktop/pixel-sysmon",
+      "files": [
+        "DesktopWidget.qml",
+        "LICENSE",
         "manifest.json"
       ]
     },
