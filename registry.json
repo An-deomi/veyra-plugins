@@ -3,10 +3,35 @@
   "repo": "An-deomi/veyra-plugins",
   "plugins": [
     {
+      "id": "nordic-weather",
+      "kind": "desktop",
+      "name": "Nordic Pixel Weather",
+      "version": "1.0.0",
+      "author": "Ove Stokke (Veyra v2 QML port)",
+      "description": "Norwegian pixel-art weather scenes (Fjord, Bryggene in Trondheim, Tjern) powered by ovestokke's static Rust engine with live sun/moon lighting and optional MET Norway forecasts. MIT License.",
+      "icon": "pixel-partly-cloudy",
+      "path": "desktop/nordic-weather",
+      "files": [
+        "DesktopWidget.qml",
+        "LICENSE",
+        "bin/LICENSE",
+        "bin/SHA256SUMS",
+        "bin/SOURCE",
+        "bin/VERSION",
+        "bin/pixel-weather-linux-x86_64",
+        "manifest.json",
+        "nordic_bridge.py"
+      ],
+      "executables": [
+        "bin/pixel-weather-linux-x86_64",
+        "nordic_bridge.py"
+      ]
+    },
+    {
       "id": "pixel-focus",
       "kind": "desktop",
       "name": "Pixel Focus",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "veyra",
       "description": "Procedural pixel-art desk lamp and Pomodoro focus timer with stepped warm light cone, presets, and completion chime.",
       "icon": "pixel-timer",
@@ -34,7 +59,7 @@
       "id": "pixel-weather",
       "kind": "desktop",
       "name": "Pixel Weather",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "ravenZ3 (Veyra v2 QML port)",
       "description": "Procedural pixel-art weather scenes (coast & castle) synced to live Open-Meteo hourly forecasts with interactive day scrubber. Ported from ravenZ3/pixel-weather (MIT).",
       "icon": "pixel-partly-cloudy",
