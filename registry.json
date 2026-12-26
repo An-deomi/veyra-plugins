@@ -57,6 +57,25 @@
       ]
     },
     {
+      "id": "pixel-ren",
+      "kind": "desktop",
+      "name": "Pixel Ren",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Live zero-G pixel-art Antigravity companion synced to agent lifecycle hooks with orbiting subagent stars, coffee quirk, puddle sleep, and compact settings popover.",
+      "icon": "pixel-sparkles",
+      "path": "desktop/pixel-ren",
+      "files": [
+        "DesktopWidget.qml",
+        "RenFrames.js",
+        "generate_sprites.py",
+        "manifest.json",
+        "sprites/ren_sheet.png",
+        "sprites/shades_overlay.png",
+        "sprites/star_subagent.png"
+      ]
+    },
+    {
       "id": "pixel-sysmon",
       "kind": "desktop",
       "name": "Pixel Cyber-Deck",

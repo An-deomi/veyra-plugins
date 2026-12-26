@@ -1,0 +1,19 @@
+{
+  "id": "pixel-ren",
+  "name": "Pixel Ren",
+  "version": "1.0.0",
+  "author": "veyra",
+  "icon": "pixel-sparkles",
+  "description": "Live zero-G pixel-art Antigravity companion synced to agent lifecycle hooks with orbiting subagent stars, coffee quirk, puddle sleep, and compact settings popover.",
+  "entryPoints": {
+    "desktopWidget": "DesktopWidget.qml"
+  },
+  "defaultWidth": 216,
+  "defaultHeight": 224,
+  "defaultData": {
+    "paletteMode": "zerog",
+    "spriteScale": 2,
+    "widgetOpacity": 1.0,
+    "shadesAlwaysOn": false
+  }
+}

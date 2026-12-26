@@ -11,6 +11,7 @@ Install directly from **Veyra Settings (`SUPER + Z`) → Desktop Widgets → Com
 | `nordic-weather` | Nordic Pixel Weather | `1.0.0` | Ove Stokke (Veyra v2 QML port) | Norwegian pixel-art weather scenes (Fjord, Bryggene, Tjern) with static Rust engine and optional MET Norway forecasts. |
 | `pixel-clock` | Pixel Flip-Clock | `1.0.0` | veyra | Retro Neo-Cartoon split-flap pixel desk clock with 12H/24H toggle, optional seconds, and Eco-aware timer scheduling. |
 | `pixel-focus` | Pixel Focus | `1.0.1` | veyra | Procedural pixel-art desk lamp and Pomodoro focus timer with presets and completion chime. |
+| `pixel-ren` | Pixel Ren | `1.0.0` | veyra | Live zero-G pixel-art Antigravity companion synced to agent lifecycle hooks with orbiting subagent stars, coffee quirk, and puddle sleep. |
 | `pixel-sysmon` | Pixel Cyber-Deck | `1.0.0` | veyra | Segmented pixel LED system monitor for CPU, RAM, temperature, battery, sparklines, and live network throughput. |
 | `pixel-visualizer` | Pixel Visualizer | `1.0.0` | veyra | Segmented pixel LED audio visualizer with peak-hold caps, mirror/oscilloscope modes, and card/float frames. |
 | `pixel-weather` | Pixel Weather | `1.1.0` | ravenZ3 (Veyra v2 QML port) | Procedural coast & castle pixel-art weather scenes synced to Open-Meteo hourly forecasts. |
