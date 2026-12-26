@@ -1,8 +1,22 @@
+<div align="center">
+
 # Veyra Plugins
 
-Official desktop widget plugins for [Veyra v2](https://github.com/An-deomi/veyra-dotfiles).
+Official on-demand desktop widget plugins for [Veyra](https://github.com/An-deomi/veyra-dotfiles).
 
-Install directly from **Veyra Settings (`SUPER + Z`) → Desktop Widgets → Community Plugin Catalog** (strictly on-demand, zero background polling), or copy any folder under `desktop/` into `~/.local/share/veyra/plugins/desktop/`.
+![Plugins 9](https://img.shields.io/badge/Plugins-9-58a6ff?style=flat-square&labelColor=181c28)
+![Runtime Quickshell QML](https://img.shields.io/badge/Runtime-Quickshell%20QML-4ee2c0?style=flat-square&labelColor=181c28)
+![Catalog On-Demand](https://img.shields.io/badge/Catalog-On--Demand-58a6ff?style=flat-square&labelColor=181c28)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4ee2c0?style=flat-square&labelColor=181c28)](LICENSE)
+
+[Install](#install) · [Plugins](#available-plugins) · [Contributing](#contributing) · [Ecosystem](#veyra-ecosystem)
+
+</div>
+
+## Install
+
+- **From Settings:** Open **Veyra Settings (`SUPER + Z`) → Desktop Widgets → Community Plugin Catalog** (strictly on-demand, zero background polling).
+- **Manual:** Copy any folder under `desktop/<id>/` into `~/.local/share/veyra/plugins/desktop/`.
 
 ## Available Plugins
 
@@ -20,24 +34,23 @@ Install directly from **Veyra Settings (`SUPER + Z`) → Desktop Widgets → Com
 
 ## Contributing
 
-1. **One plugin per PR** under `desktop/<id>/`.
-2. **Required files:**
-   - `manifest.json` with `id` (matching the folder name, `^[a-z0-9][a-z0-9_-]{0,80}$`), `name`, `version` (semver), `author`, `description`, `icon`, `entryPoints.desktopWidget`, `defaultWidth`, `defaultHeight`, and optional `defaultData`.
-   - `DesktopWidget.qml` (referenced by `entryPoints.desktopWidget`).
-3. **Update `registry.json`:** Add/update your entry under `plugins[]` with accurate `path`, sorted `files[]`, and optional `executables[]` (every executable path must also be listed in `files[]`).
-4. **Safety & performance rules:**
-   - Max **64 files** per plugin, max **10 MiB per file**, and **no symlinks**.
-   - Files listed in `executables[]` (plus ELF binaries and `#!` scripts) are installed with mode `0o755`; all other files are `0o644`.
-   - Keep widgets Eco-friendly: zero unnecessary idle polling and pause heavy timers when hidden or covered.
-5. **Screenshots:** Include both **dark** and **light** screenshots in your PR description.
+- **One plugin per PR** placed under `desktop/<id>/`.
+- **Required files:** `manifest.json` (`id` matching `^[a-z0-9][a-z0-9_-]{0,80}$`, `name`, semver `version`, `author`, `description`, `icon`, `entryPoints.desktopWidget`, `defaultWidth`, `defaultHeight`, optional `defaultData`) and `DesktopWidget.qml`.
+- **Update `registry.json`:** Add/update `plugins[]` with accurate `path`, sorted `files[]`, and optional `executables[]` (every executable must appear in `files[]`).
+- **Safety & limits:** Max **64 files**, max **10 MiB/file**, **no symlinks**; executables, ELF binaries, and `#!` scripts install as `0o755`, all others as `0o644`.
+- **Eco-friendly & screenshots:** Keep zero unnecessary idle polling, pause heavy timers when hidden, and attach **dark + light** PR screenshots.
 
 ## Veyra Ecosystem
 
-| Repository | Purpose |
+| Repository | Description |
 | :--- | :--- |
-| [**veyra-dotfiles**](https://github.com/An-deomi/veyra-dotfiles) | Veyra v2 Hyprland + Quickshell shell & dotfiles |
-| [**veyra-plugins**](https://github.com/An-deomi/veyra-plugins) | On-demand community desktop widget plugins |
-| [**veyra-templates**](https://github.com/An-deomi/veyra-templates) | On-demand community app-theming templates |
-| [**veyra-pixel-steam**](https://github.com/An-deomi/veyra-pixel-steam) | Standalone indie-pixel Steam theme for Millennium |
-| [**veyra-pixel-cursors**](https://github.com/An-deomi/veyra-pixel-cursors) | Matching pixel-art Xcursor & Hyprcursor theme |
-| [**rishot**](https://github.com/An-deomi/rishot) | Veyra-themed screenshot annotation tool (`SHIFT + Print`) |
+| [veyra-dotfiles](https://github.com/An-deomi/veyra-dotfiles) | Hyprland (Lua) + Quickshell desktop shell & live-themed dotfiles |
+| **[veyra-plugins](https://github.com/An-deomi/veyra-plugins)** | **On-demand community desktop widget plugins (9 plugins)** |
+| [veyra-templates](https://github.com/An-deomi/veyra-templates) | On-demand community app-theming templates (10 templates) |
+| [veyra-pixel-steam](https://github.com/An-deomi/veyra-pixel-steam) | Standalone indie-pixel Steam theme for Millennium |
+| [veyra-pixel-cursors](https://github.com/An-deomi/veyra-pixel-cursors) | Animated pixel-art Hyprcursor & XCursor theme (17 shapes, Light & Dark) |
+| [rishot](https://github.com/An-deomi/rishot) | Veyra-themed screenshot annotation tool (`SHIFT + Print`) |
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
