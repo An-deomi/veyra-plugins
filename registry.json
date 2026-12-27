@@ -108,9 +108,9 @@
       "id": "pixel-weather",
       "kind": "desktop",
       "name": "Pixel Weather",
-      "version": "1.1.0",
+      "version": "1.5.0",
       "author": "ravenZ3 (Veyra v2 QML port)",
-      "description": "Procedural pixel-art weather scenes (coast & castle) synced to live Open-Meteo hourly forecasts with interactive day scrubber. Ported from ravenZ3/pixel-weather (MIT).",
+      "description": "Procedural pixel-art weather scenes (coast, castle, forest, Old Damascus, Damascene house, Kyoto & Observatory) with scene picker, auto city matching, aurora borealis, and wind-driven micro-animations. Ported from ravenZ3/pixel-weather (MIT).",
       "icon": "pixel-partly-cloudy",
       "path": "desktop/pixel-weather",
       "files": [

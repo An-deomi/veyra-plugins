@@ -28,7 +28,7 @@ Official on-demand desktop widget plugins for [Veyra](https://github.com/An-deom
 | `pixel-ren` | Pixel Ren | `1.0.0` | veyra | Live zero-G pixel-art Antigravity companion synced to agent lifecycle hooks with orbiting subagent stars, coffee quirk, and puddle sleep. |
 | `pixel-sysmon` | Pixel Cyber-Deck | `1.0.0` | veyra | Segmented pixel LED system monitor for CPU, RAM, temperature, battery, sparklines, and live network throughput. |
 | `pixel-visualizer` | Pixel Visualizer | `1.0.0` | veyra | Segmented pixel LED audio visualizer with peak-hold caps, mirror/oscilloscope modes, and card/float frames. |
-| `pixel-weather` | Pixel Weather | `1.1.0` | ravenZ3 (Veyra v2 QML port) | Procedural coast & castle pixel-art weather scenes synced to Open-Meteo hourly forecasts. |
+| `pixel-weather` | Pixel Weather | `1.5.0` | ravenZ3 (Veyra v2 QML port) | 7 procedural weather scenes (coast, castle, forest, Old Damascus, Damascene house, Kyoto & Observatory) with scene picker, auto city match, aurora, and wind micro-animations. |
 | `quest-notes` | Quest Notes | `1.0.0` | veyra | Retro RPG Active Quests log synced live with Veyra `todo.json`, clickable pixel checkboxes, and XP bar. |
 | `vinyl-player` | Vinyl Player | `1.0.0` | veyra | Neo-Cartoon pixel-art turntable synced to live MPRIS media playback. |
 
