@@ -57,6 +57,21 @@
       ]
     },
     {
+      "id": "pixel-moon",
+      "kind": "desktop",
+      "name": "Pixel Moon",
+      "version": "1.0.0",
+      "author": "veyra",
+      "description": "Procedural pixel-art rooftop night-sky diorama with real astronomical moon phases, twinkling stars, drifting clouds, shooting stars, and switchable rooftops (City, Damascus, Cottage).",
+      "icon": "pixel-moon",
+      "path": "desktop/pixel-moon",
+      "files": [
+        "DesktopWidget.qml",
+        "PixelMoonEngine.js",
+        "manifest.json"
+      ]
+    },
+    {
       "id": "pixel-ren",
       "kind": "desktop",
       "name": "Pixel Ren",
