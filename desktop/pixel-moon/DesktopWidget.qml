@@ -139,10 +139,10 @@ Item {
         }
     }
 
-    // Strict Eco / visibility-gated animation timer (~6 FPS crisp pixel cadence)
+    // Strict Eco / visibility-gated animation timer (~4.5 FPS crisp pixel cadence)
     Timer {
         id: animTimer
-        interval: 160
+        interval: 220
         repeat: true
         running: root.visible && !root.ecoMax && !root.desktopCovered && !root.settingsOpen
         onTriggered: {
@@ -212,8 +212,11 @@ Item {
                 renderStrategy: Canvas.Immediate
 
                 onAvailableChanged: {
-                    if (available)
+                    if (available) {
+                        if (root.engineState)
+                            root.engineState._prevBuf = null;
                         requestPaint();
+                    }
                 }
 
                 onPaint: {

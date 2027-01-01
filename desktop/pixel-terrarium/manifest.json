@@ -1,7 +1,7 @@
 {
   "id": "pixel-terrarium",
   "name": "Pixel Terrarium",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "veyra",
   "icon": "pixel-globe",
   "description": "Procedural pixel-art desktop & lock-screen terrarium with 3 living biomes (Moss Jar, Koi Tank, Desert Dome), real time-of-day lighting, critters, and click-to-feed interaction.",
