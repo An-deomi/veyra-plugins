@@ -715,7 +715,17 @@ function renderFrame(state, opts) {
     var themeHints = opts ? opts.themeHints : null;
 
     var col = buildColors(timePhase, paletteMode, themeHints);
-    drawRoomBackdrop(buf, col);
+    var hintKey = (paletteMode === "matugen" && themeHints)
+        ? (String(themeHints.surface0 || "") + "|" + String(themeHints.accent || "") + "|" + String(themeHints.accentAlt || ""))
+        : "";
+    var roomKey = timePhase + "|" + paletteMode + "|" + hintKey;
+    if (!state._roomBuf || state._roomKey !== roomKey) {
+        if (!state._roomBuf || state._roomBuf.length !== buf.length)
+            state._roomBuf = new Uint32Array(buf.length);
+        drawRoomBackdrop(state._roomBuf, col);
+        state._roomKey = roomKey;
+    }
+    buf.set(state._roomBuf);
 
     if (biome === "aquarium") {
         drawAquariumBiome(buf, state, col, timePhase, animTick, showCritters, advance);

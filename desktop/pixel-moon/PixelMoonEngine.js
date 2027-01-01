@@ -877,9 +877,21 @@ function renderFrame(state, opts) {
     var moonCy = 27;
     var moonR = 13;
 
-    drawSky(buf, pal);
+    // Cache static sky + 3D spherical moon buffer per palette/phase so ticks skip 15k px sky+moon math
+    var phaseKey = Math.round((metrics ? metrics.phase : 0) * 1000);
+    var hintKey = (paletteMode === "matugen" && themeHints)
+        ? (String(themeHints.surface0 || "") + "|" + String(themeHints.accent || "") + "|" + String(themeHints.accentAlt || ""))
+        : "";
+    var bgCacheKey = paletteMode + "|" + phaseKey + "|" + hintKey;
+    if (!state._skyMoonBuf || state._skyMoonKey !== bgCacheKey) {
+        if (!state._skyMoonBuf || state._skyMoonBuf.length !== buf.length)
+            state._skyMoonBuf = new Uint32Array(buf.length);
+        drawSky(state._skyMoonBuf, pal);
+        drawMoon(state._skyMoonBuf, pal, metrics, moonCx, moonCy, moonR);
+        state._skyMoonKey = bgCacheKey;
+    }
+    buf.set(state._skyMoonBuf);
     drawStars(buf, state, pal, animTick, moonCx, moonCy);
-    drawMoon(buf, pal, metrics, moonCx, moonCy, moonR);
     drawClouds(buf, state, pal, animTick);
     updateAndDrawMeteor(buf, state, pal, showMeteor, advance);
 
