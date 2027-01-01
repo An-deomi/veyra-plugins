@@ -1,0 +1,61 @@
+name: Validate Plugin Registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate registry, manifests, Python scripts, and checksums
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib, json, sys
+          from pathlib import Path
+
+          root = Path(".")
+          reg = json.loads((root / "registry.json").read_text(encoding="utf-8"))
+          plugins = reg.get("plugins", [])
+          reg_by_id = {p["id"]: p for p in plugins}
+          disk_dirs = sorted([d for d in (root / "desktop").iterdir() if d.is_dir()])
+
+          errors = []
+          for d in disk_dirs:
+              mpath = d / "manifest.json"
+              if not mpath.is_file():
+                  errors.append(f"Missing manifest.json in {d}")
+                  continue
+              manifest = json.loads(mpath.read_text(encoding="utf-8"))
+              pid = manifest.get("id", d.name)
+              if pid not in reg_by_id:
+                  errors.append(f"Plugin '{pid}' on disk is missing from registry.json")
+                  continue
+              entry = reg_by_id[pid]
+              if entry.get("version") != manifest.get("version"):
+                  errors.append(f"Version mismatch for '{pid}': registry={entry.get('version')} vs manifest={manifest.get('version')}")
+              for rel in entry.get("files", []):
+                  if not (d / rel).is_file():
+                      errors.append(f"Missing file listed in registry for '{pid}': {rel}")
+
+          for py in sorted(root.rglob("*.py")):
+              ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+
+          sums = root / "desktop/nordic-weather/bin/SHA256SUMS"
+          binary = root / "desktop/nordic-weather/bin/pixel-weather-linux-x86_64"
+          if sums.is_file() and binary.is_file():
+              digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+              if digest not in sums.read_text(encoding="utf-8"):
+                  errors.append(f"SHA256 mismatch for {binary}: {digest}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {len(disk_dirs)} plugin(s) validated.")
+          PY
