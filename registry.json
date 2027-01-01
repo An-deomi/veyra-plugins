@@ -60,7 +60,7 @@
       "id": "pixel-ren",
       "kind": "desktop",
       "name": "Pixel Ren",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "veyra",
       "description": "Live zero-G pixel-art Antigravity companion synced to agent lifecycle hooks with orbiting subagent stars, coffee quirk, puddle sleep, and compact settings popover.",
       "icon": "pixel-sparkles",

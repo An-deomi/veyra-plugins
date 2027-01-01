@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Io
 import "RenFrames.js" as RenFrames
 
@@ -10,6 +11,14 @@ Item {
     id: root
 
     property var pluginApi: null
+
+    readonly property string stateFilePath: {
+        const rt = Quickshell.env("XDG_RUNTIME_DIR");
+        if (rt && rt.length > 0)
+            return rt + "/veyra-ren-pet.json";
+        const stateHome = Quickshell.env("XDG_STATE_HOME") || ((Quickshell.env("HOME") || "") + "/.local/state");
+        return stateHome + "/veyra/veyra-ren-pet.json";
+    }
 
     readonly property var tokens: pluginApi ? pluginApi.tokens : null
     readonly property var colors: pluginApi ? pluginApi.colors : null
@@ -388,11 +397,11 @@ Item {
         root.scheduleSleepFrom(root.lastEventMs);
     }
 
-    // Event-driven watcher on /tmp/veyra-ren-pet.json (zero idle polling when present)
+    // Event-driven watcher on $XDG_RUNTIME_DIR/veyra-ren-pet.json (zero idle polling when present)
     FileView {
         id: stateFile
 
-        path: "/tmp/veyra-ren-pet.json"
+        path: root.stateFilePath
         watchChanges: !root.desktopCovered
         printErrors: false
         onLoaded: {
